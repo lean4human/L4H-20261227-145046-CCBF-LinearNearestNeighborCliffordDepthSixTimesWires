@@ -9,5 +9,36 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-145046-CCBF-LinearNearestNeighborCliffordDepthSixTimesWires",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6f0716e6eab843690a8979a6c6c494160233fb509d9c9a1b2d704ebeb6665563",
+      "source": {
+        "revision": "7327004c3715f9234c76e324266a6a0ec5eb831a",
+        "path": "README.md",
+        "sha256": "61da0ac3fe142bee880d91150cc994992b234d6b3d61c210afcf6175d4125d5a",
+        "authors": [
+          "Timothée Goubault de Brugière",
+          "Ali Javadi-Abhari",
+          "Tristan Cam",
+          "Simon Martiel"
+        ],
+        "locator": "Section 5, paragraph 1, fixed-output Clifford bound, page 33",
+        "prior_credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one"
+      },
+      "reading": {
+        "en": {
+          "statement": "Every $n$-qubit Clifford operator on a line has a fixed-output implementation with CNOT depth at most $6n$.",
+          "title": "Clifford synthesis on a line at six times the wire count",
+          "value": "This establishes the published fixed-output benchmark for exact nearest-neighbor Clifford synthesis on an arbitrary line."
+        },
+        "zh": {
+          "statement": "直线上的每个 $n$ 比特 Clifford 算符都能在输出顺序固定时以至多 $6n$ 的 CNOT 深度实现。",
+          "title": "直线上六倍线数深度的 Clifford 合成",
+          "value": "该命题形式化任意长度直线上的固定输出 Clifford 合成深度基准。"
+        }
+      }
+    }
+  }
 }
