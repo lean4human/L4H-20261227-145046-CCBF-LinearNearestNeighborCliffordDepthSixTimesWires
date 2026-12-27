@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one wire there are no two-qubit gates. Every one-wire symplectic action is already a local block.",
+      "clause": "claim-1",
+      "conclusion": "The product of the circuit equals the full input tableau with at most six times the wire count layers.",
+      "definitions": "Each layer is a product of disjoint nearest-neighbour CNOT actions. Local matrices act within individual wires.",
+      "dependencies": "The target uses the binary symplectic representation. Any omitted Pauli sign data costs no CNOT layer to correct.",
+      "hypotheses": "The line has fixed input and output labels, and all two-qubit layers follow nearest-neighbour adjacency.",
+      "nonvacuity": "The identity tableau satisfies the symplectic hypothesis. A single adjacent CNOT is also a valid layer on two wires.",
+      "quantifiers": "For every positive number of wires and every symplectic tableau, a suitable implementation must exist.",
+      "scope_and_credit": "Theorem 3 proves the bound. The assigned conclusion paraphrases the two phase blocks plus residual synthesis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ca8182a25e501ce95a6b0e68dab99cc9832bd1d1d68468b74402d12fbfeb2f0",
+  "repository": "lean4human/L4H-20261227-145046-CCBF-LinearNearestNeighborCliffordDepthSixTimesWires",
+  "reviewer_operation": "site-review-plLdUOn8UyJPMhK2Xav5NkBTTPKy4dKw_6dPHHUObsA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph recalls the complete fixed-output result from Theorem 3. The Lean goal starts with an arbitrary symplectic tableau on a positive number of labelled wires. Its witness counts only adjacent, pairwise disjoint CNOT layers, with local Clifford changes at zero cost, and equals the original tableau. Missing Pauli signs and global phase are removable at zero CNOT cost. The frozen statement expresses the full theorem of the passage.",
+  "source_digest": "61da0ac3fe142bee880d91150cc994992b234d6b3d61c210afcf6175d4125d5a",
+  "target_id": "proposition"
+}

@@ -1,0 +1,78 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Although our CNOT construction has depth 6n, compared with the best known depth-5n construction, it absorbs the CZ layers without additional depth, giving a better bound for the complete Clifford circuit.",
+      "id": "claim-1",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ U : LineTableau n,\n    U ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) → lineSynthesizable (6 * n) U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7327004c3715f9234c76e324266a6a0ec5eb831a",
+  "reading": {
+    "en": {
+      "contribution": "This establishes the published fixed-output benchmark for exact nearest-neighbor Clifford synthesis on an arbitrary line.",
+      "credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one",
+      "motivation": "Clifford synthesis on a line at six times the wire count",
+      "statement": "Every $n$-qubit Clifford operator on a line has a fixed-output implementation with CNOT depth at most $6n$.",
+      "title": "Clifford synthesis on a line at six times the wire count"
+    },
+    "zh": {
+      "contribution": "该命题形式化任意长度直线上的固定输出 Clifford 合成深度基准。",
+      "credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one",
+      "motivation": "直线上六倍线数深度的 Clifford 合成",
+      "statement": "直线上的每个 $n$ 比特 Clifford 算符都能在输出顺序固定时以至多 $6n$ 的 CNOT 深度实现。",
+      "title": "直线上六倍线数深度的 Clifford 合成"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-145046-CCBF-LinearNearestNeighborCliffordDepthSixTimesWires",
+  "review_scope": {
+    "boundary_cases": "The one-wire case is allowed and uses only free local Clifford gates.",
+    "correspondence": {
+      "conclusion": "Every $n$-qubit Clifford operator on a line has a fixed-output implementation with CNOT depth at most $6n$.",
+      "correspondence": "The Lean proposition is closed and uses ordered wires with no free relabeling. In the source, two phase-polynomial blocks absorb the controlled-Z operations. Their depths are at most three and two times the wire count; the residual CNOT block adds at most one times the wire count.",
+      "definitions": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+      "hypotheses": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+      "reviewer": "site-review-plLdUOn8UyJPMhK2Xav5NkBTTPKy4dKw_6dPHHUObsA",
+      "scope": "Section 5, paragraph 1, fixed-output Clifford bound, page 33",
+      "source_statement": "Every $n$-qubit Clifford operator on a line has a fixed-output implementation with CNOT depth at most $6n$."
+    },
+    "dependencies": "In the source, two phase-polynomial blocks absorb the controlled-Z operations. Their depths are at most three and two times the wire count; the residual CNOT block adds at most one times the wire count.",
+    "domains": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+    "nonvacuity": "The one-wire case is allowed and uses only free local Clifford gates.",
+    "preparer": "site-publication-7327004c3715f9234c76e324266a6a0ec5eb831a",
+    "reviewer": "site-review-plLdUOn8UyJPMhK2Xav5NkBTTPKy4dKw_6dPHHUObsA",
+    "source_sha256": "61da0ac3fe142bee880d91150cc994992b234d6b3d61c210afcf6175d4125d5a",
+    "target_digest": "6f0716e6eab843690a8979a6c6c494160233fb509d9c9a1b2d704ebeb6665563"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timothée Goubault de Brugière",
+      "Ali Javadi-Abhari",
+      "Tristan Cam",
+      "Simon Martiel"
+    ],
+    "locator": "Section 5, paragraph 1, fixed-output Clifford bound, page 33",
+    "path": "README.md",
+    "prior_credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one",
+    "revision": "7327004c3715f9234c76e324266a6a0ec5eb831a",
+    "sha256": "61da0ac3fe142bee880d91150cc994992b234d6b3d61c210afcf6175d4125d5a"
+  },
+  "source_digest": "61da0ac3fe142bee880d91150cc994992b234d6b3d61c210afcf6175d4125d5a",
+  "sources": {
+    "README.md": {
+      "sha256": "61da0ac3fe142bee880d91150cc994992b234d6b3d61c210afcf6175d4125d5a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev LinePauliIndex (n : ℕ) := Fin n ⊕ Fin n\nabbrev LineTableau (n : ℕ) := Matrix (LinePauliIndex n) (LinePauliIndex n) (ZMod 2)\n\ndef lineWire {n : ℕ} : LinePauliIndex n → Fin n\n  | .inl i => i\n  | .inr i => i\n\ndef lineLocal {n : ℕ} (A : LineTableau n) : Prop :=\n  A ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) ∧\n    ∀ r c, lineWire r ≠ lineWire c → A r c = 0\n\ndef lineCnot {n : ℕ} (control target : Fin n) : LineTableau n :=\n  1 + Matrix.single (Sum.inl target) (Sum.inl control) 1 +\n    Matrix.single (Sum.inr control) (Sum.inr target) 1\n\ndef lineAdjacent {n : ℕ} (control target : Fin n) : Prop :=\n  control.val + 1 = target.val ∨ target.val + 1 = control.val\n\ndef lineDisjoint {n : ℕ} (g h : Fin n × Fin n) : Prop :=\n  g.1 ≠ h.1 ∧ g.1 ≠ h.2 ∧ g.2 ≠ h.1 ∧ g.2 ≠ h.2\n\ndef lineCnotLayer {n : ℕ} (A : LineTableau n) : Prop :=\n  ∃ gates : List (Fin n × Fin n),\n    (∀ p ∈ gates, lineAdjacent p.1 p.2) ∧ gates.Pairwise lineDisjoint ∧\n      A = (gates.map (fun p => lineCnot p.1 p.2)).prod\n\ndef lineCircuit {n : ℕ} (initial : LineTableau n)\n    (steps : List (LineTableau n × LineTableau n)) : LineTableau n :=\n  steps.foldl (fun current step => step.2 * step.1 * current) initial\n\ndef lineSynthesizable {n : ℕ} (depth : ℕ) (U : LineTableau n) : Prop :=\n  ∃ initial steps, lineLocal initial ∧\n    steps.length ≤ depth ∧\n    (∀ b ∈ steps, lineCnotLayer b.1 ∧ lineLocal b.2) ∧\n    lineCircuit initial steps = U\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ U : LineTableau n,\n    U ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) → lineSynthesizable (6 * n) U\n",
+    "state": "preparing",
+    "target_digest": "6f0716e6eab843690a8979a6c6c494160233fb509d9c9a1b2d704ebeb6665563"
+  },
+  "target_id": "proposition"
+}
